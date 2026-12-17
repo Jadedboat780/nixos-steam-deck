@@ -10,49 +10,26 @@
   };
 
   outputs =
+    { nixpkgs, jovian, ... }:
+    let
+      local = import ./local.nix;
+    in
     {
-      self,
-      nixpkgs,
-      jovian,
-      ...
-    }:
-    {
-      lib = {
-        mkDeck =
-          {
-            local,
-            modules ? [ ],
-          }:
-          nixpkgs.lib.nixosSystem {
-            system = "x86_64-linux";
-            specialArgs = { inherit local; };
-            modules = [
-              jovian.nixosModules.default
-              ./hosts/deck/configuration.nix
-            ]
-            ++ modules;
-          };
-
-        mkInstaller =
-          {
-            local,
-            modules ? [ ],
-          }:
-          nixpkgs.lib.nixosSystem {
-            system = "x86_64-linux";
-            specialArgs = { inherit local; };
-            modules = [ ./hosts/installer/configuration.nix ] ++ modules;
-          };
-      };
-
       nixosConfigurations = {
-        deck = self.lib.mkDeck { local = import ./local.nix; };
-        installer = self.lib.mkInstaller { local = import ./local.nix; };
-      };
+        deck = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = { inherit local; };
+          modules = [
+            jovian.nixosModules.default
+            ./hosts/deck/configuration.nix
+          ];
+        };
 
-      templates.default = {
-        path = ./template;
-        description = "Private flake with your own local.nix on top of steamdeck-nixos";
+        installer = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = { inherit local; };
+          modules = [ ./hosts/installer/configuration.nix ];
+        };
       };
     };
 }
