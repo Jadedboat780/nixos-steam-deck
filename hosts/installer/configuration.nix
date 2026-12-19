@@ -10,22 +10,18 @@ let
   psk = builtins.getEnv "WIFI_PSK";
 in
 {
-  imports = [ "${modulesPath}/installer/cd-dvd/installation-cd-minimal.nix" ];
+  imports = [
+    "${modulesPath}/installer/cd-dvd/installation-cd-minimal.nix"
+    ../../modules/local-checks.nix
+  ];
 
   users.users.nixos.openssh.authorizedKeys.keys = local.sshKeys;
 
   hardware.enableRedistributableFirmware = true;
 
   networking.networkmanager.ensureProfiles.profiles = lib.optionalAttrs (ssid != "") {
-    home = import ../../modules/wifi-profile.nix { inherit ssid psk; };
+    home = import ../../modules/wifi/profile.nix { inherit ssid psk; };
   };
-
-  assertions = [
-    {
-      assertion = local.sshKeys != [ ];
-      message = "Add your SSH public key to sshKeys in local.nix";
-    }
-  ];
 
   system.stateVersion = "26.05";
 }

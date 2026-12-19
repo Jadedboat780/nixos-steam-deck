@@ -15,6 +15,8 @@
       local = import ./local.nix;
     in
     {
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
+
       nixosConfigurations = {
         deck = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";

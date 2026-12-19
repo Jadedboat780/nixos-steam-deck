@@ -3,17 +3,18 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/local-checks.nix
     ../../modules/boot.nix
     ../../modules/hardware.nix
     ../../modules/power.nix
     ../../modules/network.nix
-    ../../modules/wifi.nix
+    ../../modules/wifi
     ../../modules/ssh.nix
-    ../../modules/console.nix
-    ../../modules/podman.nix
-    ../../modules/vaultwarden.nix
+    ../../modules/console
     ../../modules/users.nix
     ../../modules/base.nix
+    ../../modules/services/podman.nix
+    ../../modules/services/vaultwarden.nix
   ];
 
   networking.hostName = "deck";

@@ -16,6 +16,4 @@
   services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="hwmon", ATTR{name}=="steamdeck_hwmon", ATTR{max_battery_charge_level}="80"
   '';
-
-  boot.kernelParams = [ "consoleblank=60" ];
 }

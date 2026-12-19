@@ -1,4 +1,4 @@
-# NixOS home serven on the Steam Deck 
+# NixOS home serve on the Steam Deck
 
 A headless NixOS setup for the Steam Deck: no GUI, SSH access only. The Valve kernel & Deck firmware come from [Jovian-NixOS](https://github.com/Jovian-Experiments/Jovian-NixOS). By default NixOS is installed on a separate SSD & SteamOS on the internal drive is left untouched.
 

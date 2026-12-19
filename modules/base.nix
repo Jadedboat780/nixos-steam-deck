@@ -15,7 +15,7 @@
 
   programs.nh = {
     enable = true;
-    flake = local.flakePath or "/home/${local.username}/steamdeck-nixos";
+    flake = "/home/${local.username}/steamdeck-nixos";
     clean = {
       enable = true;
       dates = "weekly";
