@@ -101,6 +101,8 @@ in
     ];
   };
 
+  environment.etc."xdg/fastfetch/config.jsonc".source = ./fastfetch.jsonc;
+
   boot.kernelParams = [ "quiet" ];
   boot.consoleLogLevel = 3;
 
